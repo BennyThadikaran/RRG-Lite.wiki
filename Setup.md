@@ -21,7 +21,7 @@ Below is a sample configuration file set to its default values:
 - **DATA_PATH**: (REQUIRED) - The path to the folder containing OHLC (Open, High, Low, Close) data files in CSV format.
 
 #### Other Optional Fields
-- **WATCHLIST_FILE**: (OPTIONAL) - The path to the watchlist CSV file. See details below.
+- **WATCHLIST_FILE**: (OPTIONAL) - The path to the watchlist file (text or CSV file) with stock / ticker names listed one per line. See [watchlist file format](#watchlist-file-format)
 - **LOADER**: (OPTIONAL - Default `EODFileLoader`) - The class used for loading the OHLC data.
 - **DEFAULT_TF**: (OPTIONAL - Default `daily`) - The default timeframe for the OHLC data in your CSV files. Options depend on the `Loader` class:
   - `"EODFileLoader"`: `daily`, `weekly`, `monthly`, `quarterly`.
@@ -34,7 +34,27 @@ Below is a sample configuration file set to its default values:
 - **PERIOD**: (OPTIONAL - Default `52`) Number of candles of a timeframe to load.
 - **WINDOW**: (OPTIONAL - Default `14`) Period used in moving average calculations
 
+### Watchlist file format
 
+The file can be a text or CSV file. It can contain a list of stock or ticker names (One on each line)
+
+The name must match the filename in the `DATA_PATH` folder. For example `hdfcbank` must match a file `hdfcbank.csv`. (Case sensitive)
+
+```
+hdfcbank
+infy
+```
+If the ticker names are too long, an optional short name can be added separated by comma.
+
+```
+Nifty Consumer Durables,Cons. Dur
+Nifty Media
+Nifty IT
+```
+
+In the above example, `Cons. Dur` will be displayed as label on charts instead of `Nifty Consumer Durables`. 
+
+If short name is missing, the default ticker name will be used.
 
 ## Steps to Create the Configuration File
 
@@ -57,19 +77,6 @@ Below is a sample configuration file set to its default values:
 
 6. **Provide `WATCHLIST_FILE`**:
    Specify the path to your watchlist CSV file.
-
-   ```
-   SYMBOL,ABBREV
-   nifty bank,bank
-   nifty financial services,fin serv
-   nifty it,it
-   ```
-
-
-   - File must contain 2 columns: `SYMBOL`, `ABBREV`. 
-   - `SYMBOL` must match the filename in `DATA_PATH`.
-   - `ABBREV` is a short form of the ticker (if symbol name is too long). For example. `Nifty Consumer Durables` shortened to `Cons. Dur` in chart labels.
-   - If `ABBREV` is not specified, the text label defaults to the value in `SYMBOL`.
 
    ```json
    "WATCHLIST_FILE": "path/to/watchlist/file"
