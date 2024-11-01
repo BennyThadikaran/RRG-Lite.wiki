@@ -16,18 +16,22 @@ Below is a sample configuration file set to its default values:
 }
 ```
 
-### Fields
+### General Fields
 
-- **DATA_PATH**: The path to the folder containing OHLC (Open, High, Low, Close) data files in CSV format.
-- **WATCHLIST_FILE**: (OPTIONAL) The path to the watchlist CSV file. See details below.
+- **DATA_PATH**: (REQUIRED) - The path to the folder containing OHLC (Open, High, Low, Close) data files in CSV format.
+- **WATCHLIST_FILE**: (OPTIONAL) - The path to the watchlist CSV file. See details below.
+- **LOADER**: (OPTIONAL - Default `EODFileLoader`) - The class used for loading the OHLC data.
+- **DEFAULT_TF**: (OPTIONAL - Default `daily`) - The default timeframe for the OHLC data in your CSV files. Options depend on the `Loader` class:
+  - `"EODFileLoader"`: `daily`, `weekly`, `monthly`, `quarterly`.
+- **DATE_COLUMN**: (OPTIONAL - Default `Date`) - The name of the date column in your OHLC files. If the column is not named `Date`, specify the name here.
+
+### RRG Specific Fields
+
 - **BENCHMARK**: (OPTIONAL) The benchmark index. The name must match a filename in `DATA_PATH`.
   - For `Nifty 50`, a file named `Nifty 50.csv` must exist in `DATA_PATH`.
-- **LOADER**: (OPTIONAL - Default 'EODFileLoader') The class used for loading the OHLC data.
-- **PERIOD**: (OPTIONAL - Default 52) Number of candles of a timeframe to load.
-- **WINDOW**: (OPTIONAL - Default 14) Period used in moving average calculations
-- **DEFAULT_TF**: (OPTIONAL - Default 'daily') The default timeframe for the OHLC data in your CSV files. Options depend on the `Loader` class:
-  - `"EODFileLoader"`: `"daily"`, `"weekly"`, `"monthly"`, `"quarterly`.
-- **DATE_COLUMN**: (OPTIONAL - Default 'Date') The name of the date column in your OHLC files. If the column is not named `Date`, specify the name here.
+- **PERIOD**: (OPTIONAL - Default `52`) Number of candles of a timeframe to load.
+- **WINDOW**: (OPTIONAL - Default `14`) Period used in moving average calculations
+
 
 
 ## Steps to Create the Configuration File
@@ -52,10 +56,19 @@ Below is a sample configuration file set to its default values:
 6. **Provide `WATCHLIST_FILE`**:
    Specify the path to your watchlist CSV file.
 
+   ```
+   SYMBOL,ABBREV
+   nifty bank,bank
+   nifty financial services,fin serv
+   nifty it,it
+   ```
+
+
    - File must contain 2 columns: `SYMBOL`, `ABBREV`. 
    - `SYMBOL` must match the filename in `DATA_PATH`.
    - `ABBREV` is a short form of the ticker (if symbol name is too long). For example. `Nifty Consumer Durables` shortened to `Cons. Dur` in chart labels.
    - If `ABBREV` is not specified, the text label defaults to the value in `SYMBOL`.
+
    ```json
    "WATCHLIST_FILE": "path/to/watchlist/file"
    ```
