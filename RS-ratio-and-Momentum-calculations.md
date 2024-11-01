@@ -12,16 +12,13 @@ A rising RS indicates the stock is outperforming the Index and and a declining R
 
 The Relative strength of a stock is determined by dividing the stock price with the benchmark index.
 
-$$ rs = \left( \frac{\text{stock price}}{\text{benchmark price}} \right) \times 100 $$
-
+![RS formula](https://res.cloudinary.com/doyu4uovr/image/upload/s--yE7LyzWq--/f_auto/v1730460669/RRG-Lite/rs_formula.png)
 
 Multiplying the result by 100, gives a percentage measure.
 
 ### 2. Standardization of RS (Z-Score)
 
-$$
-\text{RS Ratio} = \frac{\text{RS} - \text{SMA}(\text{RS}, 14)}{\text{Standard Deviation of RS}} + 100
-$$
+![RS Momentum formula](https://res.cloudinary.com/doyu4uovr/image/upload/s--6DgLo6mW--/f_auto/v1730460669/RRG-Lite/rs_ratio_formula.png)
 
 **The first part,** subtracts the RS from it moving average. This measures how the RS performs against its average. A positive value indicates the RS is above average and vice versa.
 
@@ -33,9 +30,7 @@ The result is a multiple of the Std.Dev. (How many standard deviations is the RS
 
 ### 2. RS Momentum
 
-$$
-\text{Rate Of Change (ROC)} = \left( \frac{\text{RS ratio}}{\text{RS ratio}_{t-1}} - 1 \right) \times 100
-$$
+![ROC RS formula](https://res.cloudinary.com/doyu4uovr/image/upload/s---C7YO9YW--/f_auto/v1730461746/RRG-Lite/roc_formula_aovzva.png)
 
 **The first part**, divides RS ratio by its value from a previous period. This compares the current RS to its old value.
 
@@ -48,9 +43,7 @@ $$
 
 **To calculate the momentum value**, we apply the same earlier Z-score standardization formula.
 
-$$
-\text{RS Momentum} = \frac{\text{ROC} - \text{SMA}(\text{ROC}, 14)}{\text{Std Dev of ROC}} + 100
-$$
+![RS Momentum Formula](https://res.cloudinary.com/doyu4uovr/image/upload/s--X8dvvck5--/f_auto/v1730461746/RRG-Lite/rs_momentum_formula_v1_m0njvp.png)
 
 ### Summary
 
