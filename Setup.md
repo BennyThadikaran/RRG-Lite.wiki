@@ -19,13 +19,15 @@ Below is a sample configuration file set to its default values:
 ### General Fields
 
 - **DATA_PATH**: (REQUIRED) - The path to the folder containing OHLC (Open, High, Low, Close) data files in CSV format.
+
+#### Other Optional Fields
 - **WATCHLIST_FILE**: (OPTIONAL) - The path to the watchlist CSV file. See details below.
 - **LOADER**: (OPTIONAL - Default `EODFileLoader`) - The class used for loading the OHLC data.
 - **DEFAULT_TF**: (OPTIONAL - Default `daily`) - The default timeframe for the OHLC data in your CSV files. Options depend on the `Loader` class:
   - `"EODFileLoader"`: `daily`, `weekly`, `monthly`, `quarterly`.
 - **DATE_COLUMN**: (OPTIONAL - Default `Date`) - The name of the date column in your OHLC files. If the column is not named `Date`, specify the name here.
 
-### RRG Specific Fields
+#### RRG Specific Fields
 
 - **BENCHMARK**: (OPTIONAL) The benchmark index. The name must match a filename in `DATA_PATH`.
   - For `Nifty 50`, a file named `Nifty 50.csv` must exist in `DATA_PATH`.
