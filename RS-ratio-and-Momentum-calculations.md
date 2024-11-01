@@ -18,9 +18,9 @@ Multiplying the result by 100, gives a percentage measure.
 
 ### 2. Standardization of RS (Z-Score)
 
-![RS Momentum formula](https://res.cloudinary.com/doyu4uovr/image/upload/s--6DgLo6mW--/f_auto/v1730460669/RRG-Lite/rs_ratio_formula.png)
+![RS Ratio formula](https://res.cloudinary.com/doyu4uovr/image/upload/s--6DgLo6mW--/f_auto/v1730460669/RRG-Lite/rs_ratio_formula.png)
 
-**The first part,** subtracts the RS from it moving average. This measures how the RS performs against its average. A positive value indicates the RS is above average and vice versa.
+**The first part,** subtracts the RS from it moving average (14 periods by default). This measures how the RS performs against its average. A positive value indicates the RS is above average and vice versa.
 
 **The second part,** divides the resulting value with the standard deviation of RS. 
 
@@ -30,9 +30,15 @@ The result is a multiple of the Std.Dev. (How many standard deviations is the RS
 
 ### 2. RS Momentum
 
+RS Momentum uses Rate Of Change (ROC) of RS as the basis for calculations. 
+
+ROC measures the rate at which the RS ratio changes over time. (How fast is the RS ratio increasing or decreasing)
+
+In RRG-Lite, the RS is compared against its value 52 week prior to determine rate of change.
+
 ![ROC RS formula](https://res.cloudinary.com/doyu4uovr/image/upload/s---C7YO9YW--/f_auto/v1730461746/RRG-Lite/roc_formula_aovzva.png)
 
-**The first part**, divides RS ratio by its value from a previous period. This compares the current RS to its old value.
+**The first part**, RS ratio is divided by its value from a previous period. This compares the current RS ratio to its old value.
 
 - A positive value indicates an increase and vice versa.
 - An unchanged RS ratio will result in 1. We correct this in the next step.
@@ -48,3 +54,7 @@ The result is a multiple of the Std.Dev. (How many standard deviations is the RS
 ### Summary
 
 To summarize, both the RS ratio and RS momentum are multiples of Standard deviation.
+
+Both indicate how far the values have deviated from their average.
+
+.
