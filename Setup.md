@@ -52,9 +52,10 @@ Nifty Media
 Nifty IT
 ```
 
-In the above example, `Cons. Dur` will be displayed as label on charts instead of `Nifty Consumer Durables`. 
+In the above example, 
 
-If short name is missing, the default ticker name will be used.
+- `Cons. Dur` will be displayed as label on charts instead of `Nifty Consumer Durables`. 
+- `Nifty Media` and `Nifty IT` will be displayed as is, since there is no short name defined.
 
 ## Steps to Create the Configuration File
 
