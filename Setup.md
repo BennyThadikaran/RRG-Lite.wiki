@@ -1,5 +1,7 @@
 The configuration file for `RRG-Lite` uses a JSON file. By default, it looks for `src/user.json`. However, you can define multiple configuration files.
 
+**For a quick setup**, refer to [Steps to create a configuration file](#steps-to-create-the-configuration-file)
+
 Below is a sample configuration file set to its default values:
 
 ```json
