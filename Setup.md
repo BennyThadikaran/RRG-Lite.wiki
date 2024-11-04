@@ -79,7 +79,7 @@ In the above example,
    ```
 
 6. **Provide `WATCHLIST_FILE`**:
-   Specify the path to your watchlist CSV file.
+   Specify the path to your watchlist CSV file. See [Watchlist file format](#watchlist-file-format)
 
    ```json
    "WATCHLIST_FILE": "path/to/watchlist/file"
