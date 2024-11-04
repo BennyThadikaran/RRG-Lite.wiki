@@ -78,7 +78,7 @@ In the above example,
    "DATE_COLUMN": "Date"
    ```
 
-6. **Provide `WATCHLIST_FILE`**:
+6. **Provide `WATCHLIST_FILE`** (Optional):
    Specify the path to your watchlist CSV file. See [Watchlist file format](#watchlist-file-format)
 
    ```json
