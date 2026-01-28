@@ -9,6 +9,7 @@ Below is a sample configuration file set to its default values:
   "DATA_PATH": "",
   "WATCHLIST_FILE": null,
   "BENCHMARK": null,
+  "BASE_DATE": null,
   "PERIOD": 52,
   "WINDOW": 14,
   "LOADER": "EODFileLoader",
@@ -35,6 +36,14 @@ Below is a sample configuration file set to its default values:
   - For `Nifty 50`, a file named `Nifty 50.csv` must exist in `DATA_PATH`.
 - **PERIOD**: (OPTIONAL - Default `52`) Number of candles of a timeframe to load.
 - **WINDOW**: (OPTIONAL - Default `14`) Period used in moving average calculations
+- **BASE_DATE**: (OPTIONAL - Default null - Added in v1.0.12) Must be an ISO formatted date (YYYY-MM-DD). See notes below
+
+#### Notes on BASE_DATE (Added in v1.0.12)
+
+`BASE_DATE` sets a fixed starting point for RS (Relative Strength) Rate of Change calculations. This makes RS momentum comparisons consistent over time and easier to reproduce.
+
+* If **set**, RS ROC will always use this date as the base reference.
+* If **not set**, calculates RS ROC using the configured `PERIOD`. A RS value N periods from the current date is used. While values from previous weeks remain comparable (Because they use the same base date), comparisons over time become harder as new data is added. This is because the base reference shifts forward as the current date advances.
 
 ### Watchlist file format
 
